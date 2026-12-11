@@ -1,6 +1,7 @@
 """Gymnasium environment for energy-aware computational scheduling."""
 
 import math
+from typing import ClassVar
 
 import gymnasium as gym
 import numpy as np
@@ -16,7 +17,7 @@ from helios.simulator.workloads import generate_workloads
 class SchedulingEnv(gym.Env):
     """Interactive distributed computational scheduling environment."""
 
-    metadata = {"render_modes": []}
+    metadata: ClassVar[dict[str, list[str]]] = {"render_modes": []}
 
     def __init__(
         self,
