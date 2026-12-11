@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+rl = ["torch", "gymnasium"]
 dev = [
     "pytest",
     "pytest-cov",
