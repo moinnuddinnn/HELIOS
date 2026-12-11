@@ -1,0 +1,66 @@
+{
+  "data_origin": "LOCAL_BENCHMARK_V2",
+  "source_file": "helios_bench_v2.csv",
+  "source_sha256": "4f09fbcc4a2ca5fa235c7f20fc08f4166fd0734c6f235e0b10e7a47c4995f98d",
+  "observations": 1152,
+  "workers": 1,
+  "unique_configurations": 144,
+  "thread_settings": [
+    1,
+    2,
+    4
+  ],
+  "energy_measured_rows": 0,
+  "energy_unavailable_rows": 1152,
+  "median_within_config_runtime_cv": 0.23272237630193804,
+  "workloads": [
+    {
+      "workload_type": "convolution",
+      "observations": 192,
+      "median_runtime_seconds": 0.00029096806640893647,
+      "p95_runtime_seconds": 0.005018085864410674,
+      "median_batch_runtime_seconds": 0.03724391250034387,
+      "median_sampled_peak_rss_mb": 163.97265625
+    },
+    {
+      "workload_type": "fft",
+      "observations": 192,
+      "median_runtime_seconds": 0.00018474586718753017,
+      "p95_runtime_seconds": 0.0031814972302358817,
+      "median_batch_runtime_seconds": 0.02364747100000386,
+      "median_sampled_peak_rss_mb": 163.54296875
+    },
+    {
+      "workload_type": "matrix_multiply",
+      "observations": 192,
+      "median_runtime_seconds": 0.004179818444050571,
+      "p95_runtime_seconds": 0.08938077519997017,
+      "median_batch_runtime_seconds": 0.14417606499955582,
+      "median_sampled_peak_rss_mb": 165.80078125
+    },
+    {
+      "workload_type": "train_mlp",
+      "observations": 192,
+      "median_runtime_seconds": 0.02688747697115664,
+      "p95_runtime_seconds": 0.07174732414505948,
+      "median_batch_runtime_seconds": 0.1627719510015595,
+      "median_sampled_peak_rss_mb": 163.640625
+    },
+    {
+      "workload_type": "train_random_forest",
+      "observations": 192,
+      "median_runtime_seconds": 0.0682336264165618,
+      "p95_runtime_seconds": 0.13703196745009333,
+      "median_batch_runtime_seconds": 0.19055519649919006,
+      "median_sampled_peak_rss_mb": 163.7578125
+    },
+    {
+      "workload_type": "train_svm",
+      "observations": 192,
+      "median_runtime_seconds": 0.019355949249984405,
+      "p95_runtime_seconds": 0.05717899726264476,
+      "median_batch_runtime_seconds": 0.16366346550057642,
+      "median_sampled_peak_rss_mb": 164.240234375
+    }
+  ]
+}
