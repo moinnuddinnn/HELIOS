@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { summarize, filterTasks, runtime, selectionLabel } from '../../frontend/landing/src/command-data.mjs';
+const task=(id,state,worker_id,energy_method,energy_joules,runtime_seconds)=>({id,state,worker_id,spec:{kind:'train_mlp'},report:{result:{energy_method,energy_joules,runtime_seconds}}});
+const tasks=[task('a','completed','LOCAL-001','INTEL_RAPL_PACKAGE',2,.1),task('b','completed','LOCAL-002','ESTIMATED_CONSTANT_POWER',5,.2),task('c','completed','LOCAL-001','UNAVAILABLE',null,null),task('d','running','LOCAL-001'),task('e','expired',null)];
+const workers=[{worker_id:'LOCAL-001',online:true},{worker_id:'LOCAL-002',online:true},{worker_id:'LOCAL-003',online:false}];
+test('actual counts and worker activity',()=>{const s=summarize({tasks,workers});assert.equal(s.online,2);assert.equal(s.completed,3);assert.equal(s.attention,1);assert.deepEqual(s.workerRows.map(w=>w.activity),['Busy','Idle','Offline']);});
+test('separate energy provenance',()=>{const e=summarize({tasks,workers}).energy;assert.deepEqual(e.measured,{count:1,joules:2});assert.deepEqual(e.estimated,{count:1,joules:5});assert.equal(e.unavailable.count,1);});
+test('invalid energy readings not counted as physical',()=>{assert.equal(summarize({tasks:[task('z','completed','w','INTEL_RAPL_PACKAGE',-5,0)]}).energy.unavailable.count,1);});
+test('filter and search',()=>{assert.deepEqual(filterTasks(tasks,'completed','LOCAL-002').map(t=>t.id),['b']);assert.deepEqual(filterTasks(tasks,'attention').map(t=>t.id),['e']);assert.equal(filterTasks(tasks,'all','neural network').length,5);});
+test('chart only uses completed positive runtimes',()=>{assert.deepEqual(summarize({tasks}).series.map(t=>t.id),['a','b']);assert.equal(runtime(tasks[2]),null);});
+test('empty state and transparent policy names',()=>{assert.equal(summarize(null).online,0);assert.equal(selectionLabel('fair_available_fallback_v2'),'Fair availability fallback');assert.equal(selectionLabel('v2_upper_fastest'),'Prediction-aware · fastest');});
