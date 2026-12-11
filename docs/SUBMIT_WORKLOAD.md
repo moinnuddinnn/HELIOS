@@ -1,0 +1,9 @@
+# Submit Workload — React UI
+
+The second authenticated Studio page uses the existing operator session and coordinator endpoints. Build from `frontend/landing` using `npm exec -- vite build --config vite.submit-workload.config.js`, then from the repository root run `python scripts/enable_submit_workload.py`. Use the Fusion launcher for `/fusion/preview`. The original HTML form remains as a fallback if the React bundle does not mount. No other dashboard page or landing component is replaced.
+
+- Presets match v2 benchmark configurations; arbitrary allowlisted protocol configurations remain valid but may be unsupported by the prediction catalog. Three threads are allowed by the API but not in the v2 catalog.
+- Preview is optional and reflects an instantaneous snapshot, not a reservation or end-to-end latency prediction. Any form change invalidates it. Unsupported workers trigger the existing fair fallback, not an invented ranking.
+- Submission sends only the six existing Spec fields. The real queue creates the task; the receipt follows snapshots from `/network`. No simulated workers are used. There is no automatic retry of a failed task submission; check Task Explorer if the HTTP response was lost.
+- The session stays in existing Studio memory. The new React page calls only the two allowlisted operations through a local event bridge; no token is placed in a URL or browser storage. Lock/re-authentication clears receipt and preview state.
+- Run `node --test tests/js/test_submit_workload.mjs` for data tests. Check `/studio` after authenticating through the landing page; navigate to Submit workload and preview, submit and inspect a supported task. Test a custom unsupported configuration and verify fallback is clearly labelled. Return to Command centre and verify original layout; lock and verify protected data disappears.
