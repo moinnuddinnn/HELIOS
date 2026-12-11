@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "runtime": {
+    "target": "runtime_seconds",
+    "observations": 72,
+    "training_observations": 54,
+    "holdout_observations": 18,
+    "selection_method": "GROUPED_CV_MIN_MAE",
+    "selected_model": "median_baseline",
+    "cross_validation": {
+      "median_baseline": {
+        "mae": 0.0628167278982986,
+        "rmse": 0.07766443802659469,
+        "mape_percent": 124.58198470569644
+      },
+      "linear_regression": {
+        "mae": 0.16926767079914054,
+        "rmse": 0.31044372451116664,
+        "mape_percent": 302.74132713243296
+      },
+      "random_forest": {
+        "mae": 0.08361640550618245,
+        "rmse": 0.09833020417305065,
+        "mape_percent": 192.13950502015925
+      },
+      "neural_network": {
+        "mae": 0.10334739453967912,
+        "rmse": 0.14772045232597306,
+        "mape_percent": 291.1081102084737
+      }
+    },
+    "holdout_metrics": {
+      "mae": 0.027919729072818096,
+      "rmse": 0.035892658471621125,
+      "mape_percent": 241.27036854386012
+    },
+    "deployment_refit_observations": 72,
+    "support": [
+      {
+        "worker_id": "LOCAL-001",
+        "workload_type": "matrix_multiply",
+        "cpu_models": [
+          "13th Gen Intel(R) Core(TM) i5-1335U"
+        ],
+        "logical_cores": [
+          12
+        ],
+        "size_min": 256,
+        "size_max": 512,
+        "iterations_min": 10,
+        "iterations_max": 30,
+        "threads": [
+          1,
+          4
+        ]
+      },
+      {
+        "worker_id": "LOCAL-001",
+        "workload_type": "train_mlp",
+        "cpu_models": [
+          "13th Gen Intel(R) Core(TM) i5-1335U"
+        ],
+        "logical_cores": [
+          12
+        ],
+        "size_min": 16,
+        "size_max": 64,
+        "iterations_min": 5,
+        "iterations_max": 15,
+        "threads": [
+          1,
+          4
+        ]
+      },
+      {
+        "worker_id": "LOCAL-001",
+        "workload_type": "train_random_forest",
+        "cpu_models": [
+          "13th Gen Intel(R) Core(TM) i5-1335U"
+        ],
+        "logical_cores": [
+          12
+        ],
+        "size_min": 10,
+        "size_max": 100,
+        "iterations_min": 1,
+        "iterations_max": 1,
+        "threads": [
+          1,
+          4
+        ]
+      }
+    ]
+  },
+  "energy": null,
+  "measured_energy_observations": 0,
+  "energy_status": "SKIPPED_NO_HARDWARE_MEASUREMENTS",
+  "dataset": {
+    "path": "datasets/benchmarks/helios_bench.csv",
+    "sha256": "05a7750918455170fdcfca6b8cd12e401dc4e5cd2a90240df6ad4bdc3c54d19b",
+    "observations": 72,
+    "workers": 1
+  },
+  "model_sha256": "7354f72577b0032a5807d29bab4bdd73e600d2df58119168365c56b72df8417d"
+}
