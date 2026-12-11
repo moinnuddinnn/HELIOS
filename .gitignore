@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build artifacts
+build/
+dist/
+
+# Node.js
+node_modules/
+frontend/dist/
+
+# Blockchain
+blockchain/cache/
+blockchain/out/
+blockchain/broadcast/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime
+*.db
+*.sqlite3
+runtime/
+logs/
+
+# Generated datasets and models
+datasets/raw/
+datasets/processed/
+experiments/models/
+*.pt
+*.pth
+*.pkl
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
