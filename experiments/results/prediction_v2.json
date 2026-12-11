@@ -1,0 +1,230 @@
+{
+  "schema_version": 2,
+  "data_origin": "LOCAL_BENCHMARK_V2",
+  "seed": 42,
+  "observations": 1152,
+  "hardware_profile": {
+    "worker_id": "LOCAL-001",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "logical_cores": 12,
+    "total_ram_mb": 7070.8
+  },
+  "partition_rows": {
+    "fit": 576,
+    "calibration": 288,
+    "test": 288
+  },
+  "partitions": {
+    "fit": [
+      "matrix_multiply:256:4",
+      "matrix_multiply:512:1",
+      "matrix_multiply:256:1",
+      "matrix_multiply:768:4",
+      "train_mlp:16:2",
+      "train_mlp:32:2",
+      "train_mlp:96:5",
+      "train_mlp:16:5",
+      "train_random_forest:48:1",
+      "train_random_forest:8:1",
+      "train_random_forest:24:1",
+      "train_random_forest:40:1",
+      "train_svm:800:2",
+      "train_svm:1200:1",
+      "train_svm:400:1",
+      "train_svm:200:1",
+      "fft:65536:8",
+      "fft:1024:8",
+      "fft:4096:8",
+      "fft:4096:2",
+      "convolution:256:1",
+      "convolution:32:4",
+      "convolution:128:1",
+      "convolution:64:4"
+    ],
+    "calibration": [
+      "matrix_multiply:768:1",
+      "matrix_multiply:128:4",
+      "train_mlp:64:2",
+      "train_mlp:64:5",
+      "train_random_forest:16:1",
+      "train_random_forest:64:1",
+      "train_svm:200:2",
+      "train_svm:400:2",
+      "fft:1024:2",
+      "fft:65536:2",
+      "convolution:32:1",
+      "convolution:128:4"
+    ],
+    "test": [
+      "matrix_multiply:512:4",
+      "matrix_multiply:128:1",
+      "train_mlp:32:5",
+      "train_mlp:96:2",
+      "train_random_forest:32:1",
+      "train_random_forest:12:1",
+      "train_svm:800:1",
+      "train_svm:1200:2",
+      "fft:16384:8",
+      "fft:16384:2",
+      "convolution:64:1",
+      "convolution:256:4"
+    ]
+  },
+  "selection_metric": "mean_absolute_log_error",
+  "cross_validation": {
+    "global_median": {
+      "mae_seconds": 0.024032161176811638,
+      "rmse_seconds": 0.03759215440627264,
+      "mape_percent": 2294.0016852264935,
+      "median_ape_percent": 175.18402422851887,
+      "mean_absolute_log_error": 2.0942638050450877,
+      "geometric_mean_error_factor": 8.909702922856548
+    },
+    "workload_thread_median": {
+      "mae_seconds": 0.018377301025339,
+      "rmse_seconds": 0.030208733972112548,
+      "mape_percent": 143.04124853509114,
+      "median_ape_percent": 76.66875883143034,
+      "mean_absolute_log_error": 1.145089194160098,
+      "geometric_mean_error_factor": 3.19487632927378
+    },
+    "complexity_ridge": {
+      "mae_seconds": 0.009723267523536576,
+      "rmse_seconds": 0.01819457487577087,
+      "mape_percent": 55.50077276272234,
+      "median_ape_percent": 31.79008990000323,
+      "mean_absolute_log_error": 0.4625751753242684,
+      "geometric_mean_error_factor": 1.5895089965964364
+    },
+    "random_forest": {
+      "mae_seconds": 0.01566309013877157,
+      "rmse_seconds": 0.024676832321253565,
+      "mape_percent": 303.30234047682154,
+      "median_ape_percent": 62.31081375431985,
+      "mean_absolute_log_error": 1.136100876477238,
+      "geometric_mean_error_factor": 3.232480994397509
+    },
+    "hist_gradient_boosting": {
+      "mae_seconds": 0.01579895394367531,
+      "rmse_seconds": 0.026082655101263782,
+      "mape_percent": 198.09419432230558,
+      "median_ape_percent": 67.65224902283221,
+      "mean_absolute_log_error": 1.0234547283305393,
+      "geometric_mean_error_factor": 3.1486798421933497
+    },
+    "torch_mlp": {
+      "mae_seconds": 0.008124106044271967,
+      "rmse_seconds": 0.015675097121005087,
+      "mape_percent": 75.38696273316296,
+      "median_ape_percent": 28.23468948827369,
+      "mean_absolute_log_error": 0.5293861424628863,
+      "geometric_mean_error_factor": 1.6999871041615253
+    },
+    "xgboost": {
+      "mae_seconds": 0.013844268135105642,
+      "rmse_seconds": 0.023017864698553502,
+      "mape_percent": 132.2992593786043,
+      "median_ape_percent": 74.42563525168447,
+      "mean_absolute_log_error": 0.996501635951165,
+      "geometric_mean_error_factor": 2.778032294337084
+    }
+  },
+  "selected_model": "complexity_ridge",
+  "holdout_metrics": {
+    "mae_seconds": 0.00466285604274441,
+    "rmse_seconds": 0.008465178769888717,
+    "mape_percent": 25.12399286595983,
+    "median_ape_percent": 22.42809044204025,
+    "mean_absolute_log_error": 0.2527317056244029,
+    "geometric_mean_error_factor": 1.2875377913430095
+  },
+  "holdout_grouped_median": {
+    "mae_seconds": 0.012092288783472595,
+    "rmse_seconds": 0.019374608232273077,
+    "mape_percent": 382.94979508757956,
+    "median_ape_percent": 71.4092912684118,
+    "mean_absolute_log_error": 1.1842779082737416,
+    "geometric_mean_error_factor": 3.2683259380627585
+  },
+  "holdout_global_median": {
+    "mae_seconds": 0.021483591834213667,
+    "rmse_seconds": 0.029807623709230263,
+    "mape_percent": 2016.4583405995515,
+    "median_ape_percent": 84.39034606361666,
+    "mean_absolute_log_error": 2.089596299453957,
+    "geometric_mean_error_factor": 8.081651938365884
+  },
+  "per_workload_holdout": {
+    "matrix_multiply": {
+      "mae_seconds": 0.0020127976724805155,
+      "rmse_seconds": 0.0035120114215071523,
+      "mape_percent": 27.525588905578662,
+      "median_ape_percent": 20.53120235959706,
+      "mean_absolute_log_error": 0.24198619291633724,
+      "geometric_mean_error_factor": 1.2737766055546202
+    },
+    "train_mlp": {
+      "mae_seconds": 0.008879435178483991,
+      "rmse_seconds": 0.01132721238831957,
+      "mape_percent": 28.232613026609794,
+      "median_ape_percent": 24.11849120126081,
+      "mean_absolute_log_error": 0.28485579383797166,
+      "geometric_mean_error_factor": 1.3295702820688007
+    },
+    "train_random_forest": {
+      "mae_seconds": 0.00796343633607705,
+      "rmse_seconds": 0.010932020052169283,
+      "mape_percent": 14.449478826515685,
+      "median_ape_percent": 11.033215896648782,
+      "mean_absolute_log_error": 0.14454775614020535,
+      "geometric_mean_error_factor": 1.1555168766720816
+    },
+    "train_svm": {
+      "mae_seconds": 0.008082587682809027,
+      "rmse_seconds": 0.012939984569617768,
+      "mape_percent": 21.466371212333275,
+      "median_ape_percent": 20.91439255592929,
+      "mean_absolute_log_error": 0.21224156414568776,
+      "geometric_mean_error_factor": 1.2364465301558254
+    },
+    "fft": {
+      "mae_seconds": 0.0001326475973449569,
+      "rmse_seconds": 0.00018849393976079043,
+      "mape_percent": 23.423269138077927,
+      "median_ape_percent": 18.603232354339124,
+      "mean_absolute_log_error": 0.26312625920424343,
+      "geometric_mean_error_factor": 1.3009909706670448
+    },
+    "convolution": {
+      "mae_seconds": 0.0009062317892709229,
+      "rmse_seconds": 0.001525697176325334,
+      "mape_percent": 35.64663608664366,
+      "median_ape_percent": 32.901435667236925,
+      "mean_absolute_log_error": 0.3696326675019718,
+      "geometric_mean_error_factor": 1.447202912352586
+    }
+  },
+  "interval": {
+    "nominal_coverage": 0.9,
+    "calibration_groups": 12,
+    "multiplicative_factor": 4.299325158001303,
+    "holdout_row_coverage": 1.0,
+    "holdout_group_coverage": 1.0
+  },
+  "energy_status": "NOT_TRAINED_IN_V2",
+  "limitations": [
+    "Single hardware profile; no cross-device validation",
+    "Group holdout includes unseen size/iteration pairs, not unseen workload types",
+    "Group-calibrated intervals are empirical; small stratified calibration set does not establish unconditional 90% coverage",
+    "Predictions concern warmed benchmark invocation runtime, not network completion time"
+  ],
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0",
+    "torch": "2.15.0+cpu",
+    "xgboost": "3.4.1"
+  },
+  "dataset_sha256": "4f09fbcc4a2ca5fa235c7f20fc08f4166fd0734c6f235e0b10e7a47c4995f98d"
+}
