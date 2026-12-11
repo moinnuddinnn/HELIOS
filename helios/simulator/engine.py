@@ -2,12 +2,14 @@
 
 import hashlib
 import heapq
+from collections.abc import Generator
 from dataclasses import dataclass
 
 from helios.core.worker import Worker
 from helios.core.workload import Workload
+from helios.scheduler.constraints import eligible_workers
 from helios.scheduler.policies import Policy, Scheduler
-from helios.simulator.estimator import ExecutionEstimate
+from helios.simulator.estimator import ExecutionEstimate, estimate_execution
 
 FINISH = 0
 ARRIVAL = 1
@@ -87,6 +89,20 @@ class SimulationResult:
         }
 
 
+@dataclass(frozen=True)
+class Decision:
+    """An interactive computational scheduling opportunity."""
+
+    now: float
+    workload: Workload
+    available: tuple[Worker, ...]
+    candidates: tuple[ExecutionEstimate, ...]
+    queue_size: int
+    busy_remaining: dict[str, float]
+    attempts: tuple[Attempt, ...]
+    finished: tuple[JobResult, ...]
+
+
 def _execution_succeeds(
     seed: int,
     worker: Worker,
@@ -104,14 +120,14 @@ def _execution_succeeds(
     return sample < worker.reliability
 
 
-def run_simulation(
+def decision_stream(
     workers: list[Worker],
     workloads: list[Workload],
-    policy: Policy = Policy.BALANCED,
+    policy: Policy | str = Policy.BALANCED,
     seed: int = 42,
     simulate_failures: bool = False,
     max_attempts: int = 2,
-) -> SimulationResult:
+) -> Generator[Decision, str | None, SimulationResult]:
     """Execute workloads using an event-driven virtual clock."""
 
     if max_attempts < 1:
@@ -126,8 +142,6 @@ def run_simulation(
 
     if len(jobs) != len(workloads):
         raise ValueError("Duplicate workload IDs")
-
-    scheduler = Scheduler(policy, seed=seed)
 
     events = []
     pending = {}
@@ -215,11 +229,41 @@ def run_simulation(
                 worker for worker in workers if worker.worker_id not in busy_workers
             ]
 
-            estimate = scheduler.select(
-                available,
-                job,
-                now,
+            candidates = tuple(
+                estimate
+                for worker in eligible_workers(available, job)
+                if (estimate := estimate_execution(worker, job, now)).meets_deadline
             )
+
+            if not candidates:
+                continue
+
+            decision = Decision(
+                now=now,
+                workload=job,
+                available=tuple(available),
+                candidates=candidates,
+                queue_size=len(pending),
+                busy_remaining={
+                    item.worker_id: item.completion_seconds - now
+                    for item in running.values()
+                },
+                attempts=tuple(attempts),
+                finished=tuple(results.values()),
+            )
+
+            selected_id = yield decision
+
+            if selected_id is None:
+                continue
+
+            estimate = next(
+                (item for item in candidates if item.worker_id == selected_id),
+                None,
+            )
+
+            if estimate is None:
+                raise ValueError("Invalid scheduling action")
 
             if estimate is None:
                 continue
@@ -241,7 +285,44 @@ def run_simulation(
             )
 
     return SimulationResult(
-        policy=scheduler.policy.value,
+        policy=policy.value if isinstance(policy, Policy) else policy,
         jobs=tuple(results[key] for key in sorted(results)),
         attempts=tuple(attempts),
     )
+
+
+def run_simulation(
+    workers: list[Worker],
+    workloads: list[Workload],
+    policy: Policy = Policy.BALANCED,
+    seed: int = 42,
+    simulate_failures: bool = False,
+    max_attempts: int = 2,
+) -> SimulationResult:
+    """Run a conventional scheduling policy interactively."""
+
+    scheduler = Scheduler(policy, seed=seed)
+
+    stream = decision_stream(
+        workers,
+        workloads,
+        policy=scheduler.policy,
+        seed=seed,
+        simulate_failures=simulate_failures,
+        max_attempts=max_attempts,
+    )
+
+    try:
+        decision = next(stream)
+
+        while True:
+            estimate = scheduler.select(
+                list(decision.available),
+                decision.workload,
+                decision.now,
+            )
+
+            decision = stream.send(estimate.worker_id if estimate is not None else None)
+
+    except StopIteration as finished:
+        return finished.value
