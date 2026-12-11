@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from helios.agent.api import create_app as coordinator_app
+from helios.landing.routes import install_landing
 from helios.ledger.evidence import validate_task
 
 STATIC = Path(__file__).parent / "static"
@@ -68,7 +69,6 @@ def create_app(queue=None, admin_token=None, root=None):
         if not hmac.compare_digest(candidate.encode(), token.encode()):
             raise HTTPException(401, "Invalid operator token")
 
-    @app.get("/", include_in_schema=False)
     @app.get("/studio", include_in_schema=False)
     def studio():
         return FileResponse(
@@ -107,4 +107,5 @@ def create_app(queue=None, admin_token=None, root=None):
                 503, "Live ledger unavailable. Check Anvil, deployment and database."
             ) from exc
 
+    install_landing(app, token, root)
     return app
