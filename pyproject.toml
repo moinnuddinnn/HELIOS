@@ -26,6 +26,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+prediction-v2 = ["xgboost"]
 rl = ["torch", "gymnasium"]
 dev = [
     "pytest",
