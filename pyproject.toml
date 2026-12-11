@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helios-compute"
+version = "0.1.0"
+description = "Energy-aware decentralized AI computing infrastructure"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "simpy",
+    "psutil",
+    "pydantic",
+    "fastapi",
+    "uvicorn",
+    "httpx"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "hypothesis"
+]
+
+[tool.setuptools.packages.find]
+include = ["helios*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
