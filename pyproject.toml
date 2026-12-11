@@ -13,6 +13,7 @@ dependencies = [
     "numpy",
     "pandas",
     "scikit-learn",
+    "joblib",
     "threadpoolctl",
     "simpy",
     "psutil",
