@@ -8,7 +8,6 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 
-
 WORKLOAD_TYPES = (
     "matrix_multiply",
     "train_mlp",

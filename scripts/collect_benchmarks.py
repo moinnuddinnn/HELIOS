@@ -7,7 +7,6 @@ from pathlib import Path
 
 from helios.benchmark.runner import run_benchmark
 
-
 CONFIGURATIONS = [
     ("matrix_multiply", 256, 10),
     ("matrix_multiply", 256, 30),
