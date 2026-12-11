@@ -100,7 +100,7 @@ def load_contract(w3, artifact):
     return contract, config
 
 
-def main():
+def _main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["deploy", "sync", "verify"])
     parser.add_argument("--db", type=Path, default=Path("runtime/helios.sqlite3"))
@@ -166,6 +166,17 @@ def main():
     print("TOTAL ON CHAIN:", total)
     print("VERIFIED LOCAL TASKS:", len(rows))
     print("REPORT:", REPORT)
+
+
+# HELIOS_FUSION_WRITER_LOCK: serialize all local ledger CLI transactions and reports.
+def main():
+    import fcntl
+
+    lock = Path("runtime/ledger-writer.lock")
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        _main()
 
 
 if __name__ == "__main__":
