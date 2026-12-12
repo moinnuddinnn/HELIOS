@@ -1,0 +1,942 @@
+{
+  "data_origin": "SIMULATION_WITH_FRESH_TRACE_WINDOWS",
+  "trace_sha256": "5412b87d8157b1e82d0ee8e4195861f3e9faf2bfd07cc3076cdbac5f903475dc",
+  "evaluation_seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "models": [
+    "experiments/models/dqn_v2.pt",
+    "experiments/models/dqn_replication_a.pt",
+    "experiments/models/dqn_replication_b.pt"
+  ],
+  "model_sha256": {
+    "experiments/models/dqn_v2.pt": "88cc0986006f2b93736a997a5a36fd13e2876ca089bacfb2696e7ab898876f25",
+    "experiments/models/dqn_replication_a.pt": "0d13fd89e908c7b9f2c80ae059472116e0ea2a561506431e3a8128e10b87c166",
+    "experiments/models/dqn_replication_b.pt": "efefeed53d51d3de6216d9cb5ef094db2f92fb0e5e1c0443d4ceba33f1b4731c"
+  },
+  "summary": [
+    {
+      "scenario": "normal",
+      "per_model": [
+        {
+          "model": "experiments/models/dqn_v2.pt",
+          "mean_paired_deltas": {
+            "reward": 0.2626176017695343,
+            "emissions_grams": -2.6586039208872307,
+            "completion_rate": 0.0,
+            "mean_response_seconds": 3.3994803069842705
+          }
+        },
+        {
+          "model": "experiments/models/dqn_replication_a.pt",
+          "mean_paired_deltas": {
+            "reward": -0.6783117637841315,
+            "emissions_grams": -1.1416511215867502,
+            "completion_rate": 0.0,
+            "mean_response_seconds": 0.997814202829926
+          }
+        },
+        {
+          "model": "experiments/models/dqn_replication_b.pt",
+          "mean_paired_deltas": {
+            "reward": -3.1784619596829202,
+            "emissions_grams": 2.0890091453885815,
+            "completion_rate": -0.0010000000000000009,
+            "mean_response_seconds": -3.161469687806985
+          }
+        }
+      ],
+      "mean_reward_delta_across_models": -1.1980520405658392,
+      "sd_reward_delta_across_models": 1.7784416221915462
+    },
+    {
+      "scenario": "congested",
+      "per_model": [
+        {
+          "model": "experiments/models/dqn_v2.pt",
+          "mean_paired_deltas": {
+            "reward": 2.1701714009496187,
+            "emissions_grams": -5.362343759704595,
+            "completion_rate": 0.0,
+            "mean_response_seconds": 2.5294457970040503
+          }
+        },
+        {
+          "model": "experiments/models/dqn_replication_a.pt",
+          "mean_paired_deltas": {
+            "reward": 0.18867428672145933,
+            "emissions_grams": -3.949221952983504,
+            "completion_rate": -0.0010000000000000009,
+            "mean_response_seconds": -0.9803691727049959
+          }
+        },
+        {
+          "model": "experiments/models/dqn_replication_b.pt",
+          "mean_paired_deltas": {
+            "reward": 0.23445237683862388,
+            "emissions_grams": -2.2435150220667026,
+            "completion_rate": 0.0,
+            "mean_response_seconds": -0.8941848355041081
+          }
+        }
+      ],
+      "mean_reward_delta_across_models": 0.8644326881699006,
+      "sd_reward_delta_across_models": 1.1310345255218428
+    },
+    {
+      "scenario": "alibaba_arrivals",
+      "per_model": [
+        {
+          "model": "experiments/models/dqn_v2.pt",
+          "mean_paired_deltas": {
+            "reward": 1.3793803685096748,
+            "emissions_grams": -3.2756222280921916,
+            "completion_rate": 0.0,
+            "mean_response_seconds": 2.3855663843547603
+          }
+        },
+        {
+          "model": "experiments/models/dqn_replication_a.pt",
+          "mean_paired_deltas": {
+            "reward": 1.0012493194100216,
+            "emissions_grams": -3.3070399267979838,
+            "completion_rate": 0.0,
+            "mean_response_seconds": -0.7462561175492567
+          }
+        },
+        {
+          "model": "experiments/models/dqn_replication_b.pt",
+          "mean_paired_deltas": {
+            "reward": 1.1929906712281366,
+            "emissions_grams": -3.2150353912208005,
+            "completion_rate": 0.0,
+            "mean_response_seconds": -0.7548793500729104
+          }
+        }
+      ],
+      "mean_reward_delta_across_models": 1.191206786382611,
+      "sd_reward_delta_across_models": 0.1890718362346906
+    }
+  ],
+  "runs": [
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "normal",
+      "seed": 9001,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 281.7242725441839,
+        "emissions_grams": 168.7472264787594,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 57.341227917414614
+      },
+      "balanced": {
+        "reward": 282.69507821646675,
+        "emissions_grams": 171.07885188379547,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.94918011560957
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "normal",
+      "seed": 9001,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 281.8681951109962,
+        "emissions_grams": 170.3543338715925,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 52.94845867490971
+      },
+      "balanced": {
+        "reward": 282.69507821646675,
+        "emissions_grams": 171.07885188379547,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.94918011560957
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "normal",
+      "seed": 9001,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 276.15773875227296,
+        "emissions_grams": 171.91781554896914,
+        "completion_rate": 0.995,
+        "mean_response_seconds": 46.67588799252064
+      },
+      "balanced": {
+        "reward": 282.69507821646675,
+        "emissions_grams": 171.07885188379547,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.94918011560957
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "congested",
+      "seed": 9001,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 264.365274988744,
+        "emissions_grams": 208.0497811310773,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 52.10475424385149
+      },
+      "balanced": {
+        "reward": 259.5870535846454,
+        "emissions_grams": 217.65198144331922,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 46.33661092205557
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "congested",
+      "seed": 9001,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 262.97384318587257,
+        "emissions_grams": 210.2093237900731,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.501457602511685
+      },
+      "balanced": {
+        "reward": 259.5870535846454,
+        "emissions_grams": 217.65198144331922,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 46.33661092205557
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "congested",
+      "seed": 9001,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 261.3815104342973,
+        "emissions_grams": 211.91466591087618,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.30122292210194
+      },
+      "balanced": {
+        "reward": 259.5870535846454,
+        "emissions_grams": 217.65198144331922,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 46.33661092205557
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9001,
+      "trace_start_row": 5000,
+      "agent": {
+        "reward": 247.261735325377,
+        "emissions_grams": 235.00001251417862,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 72.19867260689666
+      },
+      "balanced": {
+        "reward": 246.09536548666117,
+        "emissions_grams": 237.78208425829587,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 70.74223373857009
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9001,
+      "trace_start_row": 5000,
+      "agent": {
+        "reward": 246.24243350590856,
+        "emissions_grams": 236.40182702035165,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 67.33283182304919
+      },
+      "balanced": {
+        "reward": 246.09536548666117,
+        "emissions_grams": 237.78208425829587,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 70.74223373857009
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9001,
+      "trace_start_row": 5000,
+      "agent": {
+        "reward": 249.67512827239665,
+        "emissions_grams": 231.30494058500997,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 68.14275173504758
+      },
+      "balanced": {
+        "reward": 246.09536548666117,
+        "emissions_grams": 237.78208425829587,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 70.74223373857009
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "normal",
+      "seed": 9002,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 295.7658889407176,
+        "emissions_grams": 151.5282674993909,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 36.756269002890825
+      },
+      "balanced": {
+        "reward": 295.5367204744712,
+        "emissions_grams": 153.7708457884878,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.05097974020868
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "normal",
+      "seed": 9002,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 295.89100368043574,
+        "emissions_grams": 151.54156921192808,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.84651276587675
+      },
+      "balanced": {
+        "reward": 295.5367204744712,
+        "emissions_grams": 153.7708457884878,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.05097974020868
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "normal",
+      "seed": 9002,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 293.18685921878273,
+        "emissions_grams": 156.4743554086871,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 31.10198213546559
+      },
+      "balanced": {
+        "reward": 295.5367204744712,
+        "emissions_grams": 153.7708457884878,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.05097974020868
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "congested",
+      "seed": 9002,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 280.1192427194521,
+        "emissions_grams": 177.5753513389761,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 38.991691532550114
+      },
+      "balanced": {
+        "reward": 283.2502909604865,
+        "emissions_grams": 175.3962882433912,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 38.05191192480556
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "congested",
+      "seed": 9002,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 281.65513247515696,
+        "emissions_grams": 176.41796709528043,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 34.32725638702052
+      },
+      "balanced": {
+        "reward": 283.2502909604865,
+        "emissions_grams": 175.3962882433912,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 38.05191192480556
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "congested",
+      "seed": 9002,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 280.8102097637001,
+        "emissions_grams": 177.83260665758326,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.742408497133596
+      },
+      "balanced": {
+        "reward": 283.2502909604865,
+        "emissions_grams": 175.3962882433912,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 38.05191192480556
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9002,
+      "trace_start_row": 5200,
+      "agent": {
+        "reward": 280.6089009307878,
+        "emissions_grams": 178.14042711086194,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 41.14045262699447
+      },
+      "balanced": {
+        "reward": 279.90652465918623,
+        "emissions_grams": 181.74005090554553,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.923977671438664
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9002,
+      "trace_start_row": 5200,
+      "agent": {
+        "reward": 279.66850386422146,
+        "emissions_grams": 180.24104005801675,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.83082741971889
+      },
+      "balanced": {
+        "reward": 279.90652465918623,
+        "emissions_grams": 181.74005090554553,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.923977671438664
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9002,
+      "trace_start_row": 5200,
+      "agent": {
+        "reward": 278.11692706677314,
+        "emissions_grams": 182.12630830731982,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.49206996468938
+      },
+      "balanced": {
+        "reward": 279.90652465918623,
+        "emissions_grams": 181.74005090554553,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 35.923977671438664
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "normal",
+      "seed": 9003,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 307.7310756462701,
+        "emissions_grams": 132.15148250017592,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 28.465747858930335
+      },
+      "balanced": {
+        "reward": 307.25233753626316,
+        "emissions_grams": 133.43112618992433,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 26.955975925242726
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "normal",
+      "seed": 9003,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 306.1925732545826,
+        "emissions_grams": 135.2025083726722,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 25.806353666370747
+      },
+      "balanced": {
+        "reward": 307.25233753626316,
+        "emissions_grams": 133.43112618992433,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 26.955975925242726
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "normal",
+      "seed": 9003,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 305.51226730965027,
+        "emissions_grams": 136.61493917004023,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 24.24091663258784
+      },
+      "balanced": {
+        "reward": 307.25233753626316,
+        "emissions_grams": 133.43112618992433,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 26.955975925242726
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "congested",
+      "seed": 9003,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 297.92551648052404,
+        "emissions_grams": 152.0048000346343,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 32.90809306755135
+      },
+      "balanced": {
+        "reward": 297.5207672649818,
+        "emissions_grams": 153.60617962692186,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 31.02353373134599
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "congested",
+      "seed": 9003,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 296.18540139778935,
+        "emissions_grams": 154.12210589426215,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 30.39226351844998
+      },
+      "balanced": {
+        "reward": 297.5207672649818,
+        "emissions_grams": 153.60617962692186,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 31.02353373134599
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "congested",
+      "seed": 9003,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 295.47966003571287,
+        "emissions_grams": 155.4745225383192,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 29.07591951349147
+      },
+      "balanced": {
+        "reward": 297.5207672649818,
+        "emissions_grams": 153.60617962692186,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 31.02353373134599
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9003,
+      "trace_start_row": 5400,
+      "agent": {
+        "reward": 294.64111510346333,
+        "emissions_grams": 156.64324848213306,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 36.378718236595525
+      },
+      "balanced": {
+        "reward": 292.9906531986054,
+        "emissions_grams": 160.24187936562245,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 33.456875898867054
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9003,
+      "trace_start_row": 5400,
+      "agent": {
+        "reward": 294.1455537075533,
+        "emissions_grams": 156.068547748543,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 33.16158068100623
+      },
+      "balanced": {
+        "reward": 292.9906531986054,
+        "emissions_grams": 160.24187936562245,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 33.456875898867054
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9003,
+      "trace_start_row": 5400,
+      "agent": {
+        "reward": 294.53161323804005,
+        "emissions_grams": 156.80303829444028,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 33.41291820215147
+      },
+      "balanced": {
+        "reward": 292.9906531986054,
+        "emissions_grams": 160.24187936562245,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 33.456875898867054
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "normal",
+      "seed": 9004,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 296.25027463572854,
+        "emissions_grams": 156.6832818507712,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 55.55397192705913
+      },
+      "balanced": {
+        "reward": 294.8248279906325,
+        "emissions_grams": 162.7873990054735,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 50.5783339495741
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "normal",
+      "seed": 9004,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 295.9850428165198,
+        "emissions_grams": 156.4017025618527,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 55.5137086841089
+      },
+      "balanced": {
+        "reward": 294.8248279906325,
+        "emissions_grams": 162.7873990054735,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 50.5783339495741
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "normal",
+      "seed": 9004,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 293.2474596765093,
+        "emissions_grams": 163.05969315791918,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.620608843205126
+      },
+      "balanced": {
+        "reward": 294.8248279906325,
+        "emissions_grams": 162.7873990054735,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 50.5783339495741
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "congested",
+      "seed": 9004,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 281.5847894860552,
+        "emissions_grams": 187.61752599671513,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 44.135307633352056
+      },
+      "balanced": {
+        "reward": 274.4423995878669,
+        "emissions_grams": 200.00149070224683,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.738373531619175
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "congested",
+      "seed": 9004,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 273.74139767453056,
+        "emissions_grams": 191.50778353939964,
+        "completion_rate": 0.995,
+        "mean_response_seconds": 42.08586191108917
+      },
+      "balanced": {
+        "reward": 274.4423995878669,
+        "emissions_grams": 200.00149070224683,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.738373531619175
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "congested",
+      "seed": 9004,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 278.7883126592506,
+        "emissions_grams": 192.61319084797665,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 41.655219296488546
+      },
+      "balanced": {
+        "reward": 274.4423995878669,
+        "emissions_grams": 200.00149070224683,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.738373531619175
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9004,
+      "trace_start_row": 5600,
+      "agent": {
+        "reward": 274.9984447599414,
+        "emissions_grams": 198.11266251016212,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 45.501275060103545
+      },
+      "balanced": {
+        "reward": 272.89816727401063,
+        "emissions_grams": 202.39452666892302,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.852766948161225
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9004,
+      "trace_start_row": 5600,
+      "agent": {
+        "reward": 276.94198820200063,
+        "emissions_grams": 194.22077854842345,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 45.42764083391274
+      },
+      "balanced": {
+        "reward": 272.89816727401063,
+        "emissions_grams": 202.39452666892302,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.852766948161225
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9004,
+      "trace_start_row": 5600,
+      "agent": {
+        "reward": 276.11260264147165,
+        "emissions_grams": 196.82212879278518,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 45.312233294313366
+      },
+      "balanced": {
+        "reward": 272.89816727401063,
+        "emissions_grams": 202.39452666892302,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.852766948161225
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "normal",
+      "seed": 9005,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 290.5778983802976,
+        "emissions_grams": 166.3621660168347,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 40.9153180835658
+      },
+      "balanced": {
+        "reward": 290.42735792051644,
+        "emissions_grams": 167.69722108268715,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 39.50066352430427
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "normal",
+      "seed": 9005,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 287.40794845689504,
+        "emissions_grams": 169.55707432438902,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 36.909170477822876
+      },
+      "balanced": {
+        "reward": 290.42735792051644,
+        "emissions_grams": 167.69722108268715,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 39.50066352430427
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "normal",
+      "seed": 9005,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 286.7396873827202,
+        "emissions_grams": 171.1436863916955,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 34.58838921212523
+      },
+      "balanced": {
+        "reward": 290.42735792051644,
+        "emissions_grams": 167.69722108268715,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 39.50066352430427
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "congested",
+      "seed": 9005,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 275.03530505708073,
+        "emissions_grams": 192.53433459206002,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 45.066634765671786
+      },
+      "balanced": {
+        "reward": 273.3787603291273,
+        "emissions_grams": 197.93757187610672,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.40882214813025
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "congested",
+      "seed": 9005,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 274.56686842736576,
+        "emissions_grams": 192.59022180805297,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 39.35056697536021
+      },
+      "balanced": {
+        "reward": 273.3787603291273,
+        "emissions_grams": 197.93757187610672,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.40882214813025
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "congested",
+      "seed": 9005,
+      "trace_start_row": null,
+      "agent": {
+        "reward": 272.8918407183402,
+        "emissions_grams": 195.54095082689702,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 40.313557851220445
+      },
+      "balanced": {
+        "reward": 273.3787603291273,
+        "emissions_grams": 197.93757187610672,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 42.40882214813025
+      }
+    },
+    {
+      "model": "experiments/models/dqn_v2.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9005,
+      "trace_start_row": 5800,
+      "agent": {
+        "reward": 270.60878594113296,
+        "emissions_grams": 199.98544482671718,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 52.80785212802413
+      },
+      "balanced": {
+        "reward": 269.3313695996907,
+        "emissions_grams": 202.10136538612701,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 53.123284479803495
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_a.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9005,
+      "trace_start_row": 5800,
+      "agent": {
+        "reward": 269.22984753552026,
+        "emissions_grams": 200.7925135751891,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 50.6149773914072
+      },
+      "balanced": {
+        "reward": 269.3313695996907,
+        "emissions_grams": 202.10136538612701,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 53.123284479803495
+      }
+    },
+    {
+      "model": "experiments/models/dqn_replication_b.pt",
+      "scenario": "alibaba_arrivals",
+      "seed": 9005,
+      "trace_start_row": 5800,
+      "agent": {
+        "reward": 268.7507623556133,
+        "emissions_grams": 201.12831364885463,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 49.964768790274185
+      },
+      "balanced": {
+        "reward": 269.3313695996907,
+        "emissions_grams": 202.10136538612701,
+        "completion_rate": 1.0,
+        "mean_response_seconds": 53.123284479803495
+      }
+    }
+  ],
+  "limitations": [
+    "Caller must supply independently trained models; no independence verification from checkpoint metadata",
+    "Descriptive variability only; paired scenarios are shared across models",
+    "All energy/carbon results are simulated"
+  ]
+}
