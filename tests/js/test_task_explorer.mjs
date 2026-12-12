@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {tasksFrom,filterTasks,attemptsFor,lifecycle,selectionText,energyLabel,verificationFor,duration} from '../../frontend/landing/src/task-data.mjs';
+const t={id:'a',state:'completed',spec:{kind:'train_mlp'},worker_id:'LOCAL-001',report:{},signature:'sig',report_hash:'hash'};
+test('newest records first without mutation',()=>{const data={tasks:[t,{id:'b'}]};assert.equal(tasksFrom(data)[0].id,'b');assert.equal(data.tasks[0].id,'a');});
+test('filter by state, search, attention',()=>{assert.equal(filterTasks([t],'completed','neural').length,1);assert.equal(filterTasks([t],'Attention').length,0);assert.equal(filterTasks([{state:'expired'}],'Attention').length,1);});
+test('only attempts for chosen task',()=>assert.deepEqual(attemptsFor({attempts:[{task_id:'b'},{task_id:'a',started:2},{task_id:'a',started:1}]},t).map(a=>a.started),[1,2]));
+test('completion does not imply blockchain anchor',()=>{assert.equal(lifecycle(t)[3].state,'done');assert.equal(lifecycle(t)[4].state,'pending');});
+test('verified anchor and mismatch',()=>{assert.equal(lifecycle(t,[],{status:'VERIFIED_COMMITMENT'})[4].state,'done');assert.equal(lifecycle(t,[],{status:'MISMATCH'})[4].state,'attention');});
+test('running or failed workload is not signed',()=>{assert.equal(lifecycle({...t,state:'running'})[2].state,'active');assert.equal(lifecycle({...t,state:'failed'})[3].state,'pending');});
+test('energy provenance',()=>{assert.match(energyLabel({energy_joules:1,energy_method:'ESTIMATED_CONSTANT_POWER'}),/assumed/);assert.match(energyLabel({energy_joules:0,energy_method:'INTEL_RAPL_PACKAGE'}),/Hardware/);assert.equal(energyLabel({energy_joules:null}),'Unavailable');});
+test('fallback explanation and exact task verification',()=>{assert.match(selectionText('fair_available_fallback_v2'),/fair/);assert.equal(verificationFor({records:[{task_id:'b'}]},'a'),null);});
+test('attempt duration is not invented',()=>{assert.equal(duration({started:1,ended:3}),2);assert.equal(duration({started:1,ended:null}),null);});

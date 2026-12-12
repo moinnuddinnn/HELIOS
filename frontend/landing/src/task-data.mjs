@@ -1,0 +1,16 @@
+export const finite = n => typeof n === 'number' && Number.isFinite(n);
+export const workload = t => ({matrix_multiply:'Matrix multiplication',train_mlp:'Neural network',train_random_forest:'Random Forest'}[t?.spec?.kind] ?? t?.spec?.kind ?? 'Unknown workload');
+export const tasksFrom = data => Array.isArray(data?.tasks) ? [...data.tasks].reverse() : [];
+export function filterTasks(tasks, state='All', search='') {
+  const q=search.trim().toLowerCase();
+  return tasks.filter(t=>(state==='All'||(state==='Attention'?['failed','expired','cancelled'].includes(t.state):t.state===state))&&[t.id,t.worker_id,t.state,t.selection,workload(t),t.spec?.kind].some(v=>String(v??'').toLowerCase().includes(q)));
+}
+export function attemptsFor(data,t){return (Array.isArray(data?.attempts)?data.attempts:[]).filter(a=>a.task_id===t?.id).sort((a,b)=>a.started-b.started);}
+export function lifecycle(t, attempts=[], verification=null){
+ const complete=t?.state==='completed', signed=complete&&Boolean(t?.report&&t?.signature&&t?.report_hash), checked=verification?.status;
+ return [{label:'Submitted',state:t?'done':'pending',detail:'Coordinator accepted task'}, {label:'Assigned',state:complete||t?.state==='running'||attempts.length?'done':'pending',detail:'Worker execution attempt'}, {label:'Executed',state:complete?'done':t?.state==='running'?'active':['failed','expired','cancelled'].includes(t?.state)?'attention':'pending',detail:complete?'Accepted computation':t?.state??'Waiting'}, {label:'Signed',state:signed?'done':'pending',detail:signed?'Stored accepted signature':'No accepted report'}, {label:'Anchored',state:checked==='VERIFIED_COMMITMENT'&&signed?'done':['MISMATCH','INVALID_LOCAL_EVIDENCE'].includes(checked)?'attention':'pending',detail:checked==='VERIFIED_COMMITMENT'&&signed?'Live check matched':checked==='NOT_ANCHORED'?'Not anchored at last check':checked??'Not checked'}];
+}
+export function selectionText(method){if(!method)return 'No recorded assignment method.';if(method.startsWith('fair_available_fallback'))return 'Comparable predictions were unavailable. The coordinator used fair available-worker selection; it does not establish a fastest or lowest-carbon assignment.';if(method==='v2_supported_single_candidate')return 'One eligible candidate had a supported v2 prediction. No comparative worker ranking was required.';if(method.startsWith('v2_upper_'))return 'The coordinator ranked comparable supported candidates using the upper warmed-runtime estimate and the selected objective.';if(method.startsWith('ml_'))return 'The coordinator recorded a model-based ranking for the requested objective.';return 'Recorded method: '+method;}
+export function energyLabel(result){const method=result?.energy_method;if(!finite(result?.energy_joules))return 'Unavailable';if(method==='INTEL_RAPL_PACKAGE')return 'Hardware-reported package energy';if(method==='ESTIMATED_CONSTANT_POWER')return 'Estimated · assumed power';return 'Reported · '+(method??'unknown method');}
+export function verificationFor(response,id){return response?.records?.find(r=>r.task_id===id)??null;}
+export function duration(a){return finite(a?.started)&&finite(a?.ended)&&a.ended>=a.started?a.ended-a.started:null;}

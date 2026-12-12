@@ -69,3 +69,16 @@ window.addEventListener('helios:workload-request',event=>{
   });
 });
 setInterval(refresh,3000);
+
+window.addEventListener('helios:task-verify',event=>{
+  event.preventDefault();
+  const {resolve,reject}=event.detail;
+  if(!token||$('connection').textContent!=='Connected'){
+    reject(new Error('Connect to HELIOS before checking evidence.'));return;
+  }
+  const g=generation;
+  api('/studio/ledger/live').then(result=>{
+    if(g!==generation){reject(new Error('Session changed'));return;}
+    resolve(result);
+  }).catch(error=>reject(g===generation?error:new Error('Session changed')));
+});
