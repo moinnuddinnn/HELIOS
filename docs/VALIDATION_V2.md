@@ -1,0 +1,9 @@
+# Final validation protocol
+
+Freeze feature development. Preserve v2 reports and deployed checkpoints. Stop worker services during physical benchmarking. Use a separate CSV and manifest for a new session at the same hardware, seed and configuration catalog (three repetitions). This is temporal repeatability, not cross-device testing. The original fit groups alone select Ridge alpha using four-fold grouped CV; original calibration groups establish the interval. The frozen predictor and candidate are evaluated on new measurements of the original held-out groups. Do not tune again against these fresh results. Candidate is never installed automatically.
+
+For RL, keep the original 2026 checkpoint and train two additional full-budget agents using starting seeds 4001 and 5001 with validation seeds 8001 and 8002, without the legacy or trace comparisons during those runs. Evaluate the three agents against Balanced on the same five fresh seeds (9001–9005), normal and congested synthetic scenarios and previously unused Alibaba rows 5000–5999. All metrics are simulation estimates. Report per-training-run paired differences and descriptive variability, not a significance claim. No winner selection on final runs.
+
+For mathematical scheduling, run the existing evaluation script with fresh synthetic seeds and no trace. Compare online against online only and offline against offline; report planning latency, completion, carbon and response together. The model is deterministic and does not include failures, unlike the RL experiment.
+
+Run Ruff, Python and JS tests, Solidity tests and the live Fusion smoke test. Keep runtime credentials, chain state, trained models and database out of Git. Commit scripts and scientific results separately. No new UI or production scheduler is introduced. A future ablation requires a separate controlled experiment; do not attribute gains to individual RL mechanisms without that experiment.
