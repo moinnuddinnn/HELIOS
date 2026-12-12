@@ -82,3 +82,16 @@ window.addEventListener('helios:task-verify',event=>{
     resolve(result);
   }).catch(error=>reject(g===generation?error:new Error('Session changed')));
 });
+
+window.addEventListener('helios:research-v2-request',event=>{
+  event.preventDefault();
+  const {resolve,reject}=event.detail;
+  if(!token||$('connection').textContent!=='Connected'){
+    reject(new Error('Connect to HELIOS before loading research.'));return;
+  }
+  const g=generation;
+  api('/studio/research/v2').then(result=>{
+    if(g!==generation){reject(new Error('Session changed'));return;}
+    resolve(result);
+  }).catch(error=>reject(g===generation?error:new Error('Session changed')));
+});

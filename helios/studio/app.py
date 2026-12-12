@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from helios.agent.api import create_app as coordinator_app
 from helios.landing.routes import install_landing
 from helios.ledger.evidence import validate_task
+from helios.studio.research_v2 import install_research
 
 STATIC = Path(__file__).parent / "static"
 
@@ -108,4 +109,5 @@ def create_app(queue=None, admin_token=None, root=None):
             ) from exc
 
     install_landing(app, token, root)
+    install_research(app, authorize, root)
     return app

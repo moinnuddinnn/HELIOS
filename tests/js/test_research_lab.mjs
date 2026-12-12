@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {rank,modelRows,scenarios,scenarioRows,reduction,median,scalingRows,trainingRows,paretoRows,pct} from '../../frontend/landing/src/research-data.mjs';
+test('ranks finite metrics without mutating input',()=>{const a=[{v:3},{v:null},{v:1},{v:NaN}];assert.deepEqual(rank(a,'v').map(r=>r.v),[1,3]);assert.equal(a[0].v,3);assert.deepEqual(rank(a,'v',false).map(r=>r.v),[3,1]);});
+test('cross validation rows preserve original values',()=>assert.deepEqual(modelRows({cross_validation:{ridge:{mae_seconds:.004}}}),[{name:'ridge',mae_seconds:.004}]));
+test('scenario comparisons remain separate',()=>{const r={summary:[{scenario:'normal',policy:'a'},{scenario:'trace',policy:'b'},{scenario:'normal',policy:'c'}]};assert.deepEqual(scenarios(r),['normal','trace']);assert.equal(scenarioRows(r,'normal').length,2);});
+test('reduction supports negative improvements and missing baselines',()=>{assert.equal(reduction(10,5),50);assert.equal(reduction(10,12),-20);assert.equal(reduction(0,1),null);assert.equal(reduction(null,1),null);});
+test('median ignores missing values',()=>{assert.equal(median([1,3,null,2,4]),2.5);assert.equal(median([]),null);});
+test('thread scaling uses median per configuration; blanks not zero',()=>{assert.deepEqual(scalingRows([{workload_type:'fft',speedup_2:'1',speedup_4:'2'},{workload_type:'fft',speedup_2:'3',speedup_4:''}]),[{name:'fft',two:2,four:2}]);});
+test('training history uses recorded episodes and excludes invalid data',()=>assert.deepEqual(trainingRows({training_history:[{episode:2,reward:-1},{episode:1,reward:0},{episode:3,reward:null}]}).map(r=>r.episode),[1,2]));
+test('Pareto provenance comes from source report and respects scenario',()=>{const a={weights_name:'a',mean_response_seconds:1,emissions_grams:2},b={weights_name:'b',mean_response_seconds:3,emissions_grams:4};const r={pareto_runs:[{scenario:'x',solutions:[a,b],sampled_nondominated:[a]}]};assert.deepEqual(paretoRows(r,'x').map(v=>v.nondominated),[true,false]);assert.deepEqual(paretoRows(r,'y'),[]);});
+test('percentage conversion never invents zero for missing metrics',()=>{assert.equal(pct(.9),90);assert.equal(pct(null),null);});
